@@ -1,0 +1,141 @@
+/* Navbar */
+.navbar {
+  background-color: #059669;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  align-items: center;
+}
+.title {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 16rem;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.menu {
+  margin-top: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.menu li a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #4b5563;
+  border-radius: 9999px 0 0 9999px;
+}
+.menu li a:hover {
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+.menu li a.active {
+  background-color: #d1fae5;
+  color: #047857;
+  font-weight: 600;
+}
+
+/* Card & Box */
+.section-title {
+  color: #047857;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.card {
+  background-color: white;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.number {
+  font-size: 2rem;
+  color: #059669;
+  font-weight: bold;
+}
+.chart-box, .box {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Tabel */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  background-color: #d1fae5;
+  text-align: left;
+  padding: 0.5rem;
+}
+.table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Button */
+.btn {
+  background-color: #059669;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+.btn:hover {
+  background-color: #047857;
+}
+.btn-cancel {
+  background-color: #e5e7eb;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  width: 24rem;
+}
+.modal-content input {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.success-box {
+  background: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  width: 20rem;
+}
+.hidden {
+  display: none;
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Informasi Rumah Sakit</title>
+
+  <!-- TailwindCSS & Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- CSS Eksternal -->
+  <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h1 class="title">🏥 Rumah Sakit Sehat Selalu</h1>
+    <span>Admin</span>
+  </nav>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="#" data-target="dashboard" class="nav-link active">Dashboard</a></li>
+        <li><a href="#" data-target="patients" class="nav-link">Data Pasien</a></li>
+        <li><a href="#" data-target="doctors" class="nav-link">Manajemen Dokter</a></li>
+        <li><a href="#" data-target="reports" class="nav-link">Laporan</a></li>
+      </ul>
+    </aside>
+
+    <!-- Konten utama -->
+    <main class="flex-1 p-6">
+      <!-- Dashboard -->
+      <section id="dashboard">
+        <h2 class="section-title">Dashboard</h2>
+
+        <div class="stats">
+          <div class="card">
+            <h3>Jumlah Pasien</h3>
+            <p class="number">127</p>
+          </div>
+          <div class="card">
+            <h3>Dokter Aktif</h3>
+            <p class="number">24</p>
+          </div>
+          <div class="card">
+            <h3>Rawat Inap</h3>
+            <p class="number">56</p>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <h3>Statistik Kunjungan Mingguan</h3>
+          <canvas id="visitChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Pasien -->
+      <section id="patients" class="hidden">
+        <h2 class="section-title">Data Pasien</h2>
+        <div class="box">Halaman data pasien masih dalam pengembangan...</div>
+      </section>
+
+      <!-- Dokter -->
+      <section id="doctors" class="hidden">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="section-title">Manajemen Dokter</h2>
+          <button id="add-doctor-btn" class="btn">+ Tambah Dokter</button>
+        </div>
+        <div class="box">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Spesialis</th>
+                <th>Telepon</th>
+              </tr>
+            </thead>
+            <tbody id="doctor-table">
+              <tr><td>Dr. Andi</td><td>Umum</td><td>0812345678</td></tr>
+              <tr><td>Dr. Sinta</td><td>Gigi</td><td>0819876543</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Laporan -->
+      <section id="reports" class="hidden">
+        <h2 class="section-title">Laporan</h2>
+        <div class="box">Halaman laporan akan menampilkan data rekap mingguan dan bulanan.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Tambah Dokter -->
+  <div id="doctor-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Tambah Dokter Baru</h3>
+      <form id="doctor-form">
+        <input type="text" id="doctor-name" placeholder="Nama Dokter" required />
+        <input type="text" id="doctor-specialist" placeholder="Spesialis" required />
+        <input type="text" id="doctor-phone" placeholder="Telepon" required />
+        <div class="modal-actions">
+          <button type="button" id="cancel-doctor" class="btn-cancel">Batal</button>
+          <button type="submit" class="btn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Sukses -->
+  <div id="success-modal" class="modal hidden">
+    <div class="success-box">
+      <h4>✅ Data Berhasil Disimpan!</h4>
+      <button id="success-close" class="btn">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // Navigasi Sidebar
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('data-target');
+        sections.forEach(sec => sec.classList.add('hidden'));
+        document.getElementById(target).classList.remove('hidden');
+        navLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Chart.js grafik kunjungan
+    const ctx = document.getElementById('visitChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+        datasets: [{
+          label: 'Jumlah Kunjungan',
+          data: [120, 135, 150, 160, 155, 140, 130],
+          borderColor: '#059669',
+          backgroundColor: 'rgba(5,150,105,0.2)',
+          borderWidth: 2,
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    // Modal Dokter
+    const modal = document.getElementById('doctor-modal');
+    const addBtn = document.getElementById('add-doctor-btn');
+    const cancelBtn = document.getElementById('cancel-doctor');
+    const successModal = document.getElementById('success-modal');
+    const successClose = document.getElementById('success-close');
+    const form = document.getElementById('doctor-form');
+    const doctorTable = document.getElementById('doctor-table');
+
+    addBtn.onclick = () => modal.classList.remove('hidden');
+    cancelBtn.onclick = () => modal.classList.add('hidden');
+    successClose.onclick = () => successModal.classList.add('hidden');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('doctor-name').value;
+      const spec = document.getElementById('doctor-specialist').value;
+      const phone = document.getElementById('doctor-phone').value;
+
+      // Tambah ke tabel
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${name}</td><td>${spec}</td><td>${phone}</td>`;
+      doctorTable.appendChild(row);
+
+      form.reset();
+      modal.classList.add('hidden');
+      successModal.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

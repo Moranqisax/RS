@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Dokter - PT. Cipta Hospital Indonesia</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font dan Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- File CSS eksternal -->
+    <link rel="stylesheet" href="../css/jadwal-dokter.css">
+</head>
+
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-hospital text-primary-500 text-2xl mr-3"></i>
+                        <span class="text-xl font-bold text-gray-900">PT. Cipta Hospital Indonesia</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Beranda</a>
+                        <a href="pendaftaran.html" class="nav-link">Pendaftaran</a>
+                        <a href="jadwal-dokter.html" class="nav-link active">Jadwal Dokter</a>
+                        <a href="pembayaran.html" class="nav-link">Pembayaran</a>
+                        <a href="login-register.html" class="btn-primary">Login</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Jadwal Dokter</h1>
+                <p class="text-gray-600">Lihat jadwal praktik dokter dan pesan antrian online</p>
+            </div>
+
+            <!-- Pencarian dan Filter -->
+            <div class="bg-white p-6 rounded-lg shadow-sm mb-8">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="search-doctor" class="form-label">Cari Dokter</label>
+                        <input type="text" id="search-doctor" placeholder="Nama dokter atau spesialisasi..." class="form-input">
+                    </div>
+                    <div>
+                        <label for="filter-specialty" class="form-label">Spesialisasi</label>
+                        <select id="filter-specialty" class="form-select">
+                            <option value="">Semua Spesialisasi</option>
+                            <option value="umum">Dokter Umum</option>
+                            <option value="anak">Spesialis Anak</option>
+                            <option value="jantung">Spesialis Jantung</option>
+                            <option value="saraf">Spesialis Saraf</option>
+                            <option value="mata">Spesialis Mata</option>
+                            <option value="gigi">Dokter Gigi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filter-day" class="form-label">Hari Praktik</label>
+                        <select id="filter-day" class="form-select">
+                            <option value="">Semua Hari</option>
+                            <option value="senin">Senin</option>
+                            <option value="selasa">Selasa</option>
+                            <option value="rabu">Rabu</option>
+                            <option value="kamis">Kamis</option>
+                            <option value="jumat">Jumat</option>
+                            <option value="sabtu">Sabtu</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daftar Dokter -->
+            <div id="doctor-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card dokter tetap sama seperti versi sebelumnya -->
+                <!-- (copy semua card dokter dari kode sebelumnya tanpa perubahan) -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Booking dan Modal Sukses tetap sama -->
+    <!-- (copy seluruh bagian modal dan script dari kode sebelumnya tanpa perubahan) -->
+
+    <script src="../js/jadwal-dokter.js"></script>
+</body>
+</html>

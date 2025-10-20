@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Cipta Hospital Indonesia - Pelayanan Kesehatan Terdepan</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857'
+                        },
+                        secondary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb'
+                        },
+                        accent: {
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- File CSS Eksternal -->
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body class="font-sans bg-white">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-hospital text-primary-500 text-2xl mr-3"></i>
+                    <span class="text-xl font-bold text-gray-900">PT. Cipta Hospital Indonesia</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link-active">Beranda</a>
+                        <a href="pendaftaran.html" class="nav-link">Pendaftaran</a>
+                        <a href="jadwal-dokter.html" class="nav-link">Jadwal Dokter</a>
+                        <a href="pembayaran.html" class="nav-link">Pembayaran</a>
+                        <a href="login-register.html" class="nav-login">Login</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-primary-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="mobile-link-active">Beranda</a>
+                <a href="pendaftaran.html" class="mobile-link">Pendaftaran</a>
+                <a href="jadwal-dokter.html" class="mobile-link">Jadwal Dokter</a>
+                <a href="pembayaran.html" class="mobile-link">Pembayaran</a>
+                <a href="login-register.html" class="mobile-login">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-primary-50 to-secondary-50 py-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            Pelayanan Kesehatan <span class="text-primary-600">Terdepan</span> untuk Anda
+        </h1>
+        <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+            Melayani Dengan Hati, Mengutamakan Kesembuhan Anda
+        </p>
+        <a href="pendaftaran.html" class="btn-primary">
+            <i class="fas fa-calendar-plus mr-2"></i> Daftar Online Sekarang
+        </a>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section class="py-16 bg-white text-center">
+        <h2 class="section-title">Tentang Kami</h2>
+        <p class="section-subtitle">
+            PT. Cipta Hospital Indonesia berkomitmen memberikan pelayanan kesehatan terbaik dengan teknologi modern dan tenaga medis profesional yang berpengalaman.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+            <div class="feature-box">
+                <div class="icon-circle bg-primary-100">
+                    <i class="fas fa-heart text-primary-600 text-2xl"></i>
+                </div>
+                <h3>Pelayanan Terpercaya</h3>
+                <p>Melayani dengan sepenuh hati dan profesionalisme tinggi</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle bg-secondary-100">
+                    <i class="fas fa-stethoscope text-secondary-600 text-2xl"></i>
+                </div>
+                <h3>Teknologi Modern</h3>
+                <p>Menggunakan peralatan medis terkini untuk diagnosis akurat</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle bg-accent-100">
+                    <i class="fas fa-clock text-accent-600 text-2xl"></i>
+                </div>
+                <h3>Layanan 24 Jam</h3>
+                <p>Siap melayani kebutuhan kesehatan Anda kapan saja</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 text-center">
+        <div class="max-w-7xl mx-auto">
+            <p class="text-gray-400">&copy; 2025 PT. Cipta Hospital Indonesia. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.bg-white button').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Informasi lebih lanjut akan segera tersedia!');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* 🌿 Gaya umum */
+.nav-link {
+  color: #374151;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-link:hover {
+  color: #059669;
+}
+.nav-link.active {
+  color: #059669;
+  border-bottom: 2px solid #059669;
+}
+
+.btn-primary {
+  background-color: #10b981;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+.btn-primary:hover {
+  background-color: #059669;
+}
+
+.btn-logout {
+  background-color: #ef4444;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+.btn-logout:hover {
+  background-color: #dc2626;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+  outline: none;
+}
+.form-input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px #a7f3d0;
+}
+
+/* 🩺 Kartu pasien */
+.patient-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.patient-card:hover {
+  background-color: #f9fafb;
+}
+.patient-card h3 {
+  font-weight: 600;
+  color: #111827;
+}
+.patient-card .status {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 9999px;
+}
+.status.active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+.status.follow {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+.status.done {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+/* 🧾 Detail pasien */
+.avatar {
+  width: 4rem;
+  height: 4rem;
+  background-color: #ecfdf5;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+}
+
+.info-card {
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-radius: 8px;
+}
+.info-card h3 {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 9999px;
+}
+.badge.red {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+.badge.yellow {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* 🧩 Tabs */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1.5rem;
+}
+.tab {
+  font-weight: 500;
+  color: #6b7280;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover {
+  color: #111827;
+}
+.tab.active {
+  color: #10b981;
+  border-color: #10b981;
+}
+
+/* 📋 Rekam */
+.record {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.record h4 {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
